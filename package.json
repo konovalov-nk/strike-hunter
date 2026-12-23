@@ -1,0 +1,30 @@
+{
+  "name": "strike-hunter",
+  "version": "1.0.0",
+  "main": "driver.js",
+  "scripts": {
+    "test": "npm run compile && node --experimental-strip-types --test tests/*.test.ts",
+    "compile": "tsc --noEmit",
+    "build": "node tools/build.mjs",
+    "portable": "npm run build && node tools/portable.mjs",
+    "dev": "node tools/build.mjs --watch",
+    "smoke": "node tools/smoke.mjs",
+    "musiclab:build": "esbuild tools/music-lab/main.ts --bundle --outfile=tools/music-lab/lab.js --format=iife --target=es2022",
+    "musiclab": "npm run musiclab:build && node tools/music-lab/serve.mjs",
+    "musiclab:smoke": "node tools/music-lab/smoke.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "private": "true",
+  "type": "module",
+  "dependencies": {
+    "@debuffjp/core": "^0.36.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3"
+  }
+}

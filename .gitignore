@@ -1,0 +1,5 @@
+node_modules/
+
+# PSID fixtures are copyrighted scene tunes (local test reference only,
+# never ship). Tests that need them skip when absent.
+tests/fixtures/psid/
